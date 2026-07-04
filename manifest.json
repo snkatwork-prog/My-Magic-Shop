@@ -1,0 +1,9 @@
+{
+  "name": "My Magic Shop",
+  "short_name": "Magic Shop",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f5ff",
+  "theme_color": "#a78bfa",
+  "icons": []
+}

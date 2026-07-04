@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Magic Shop</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f7f5ff;
+  color: #2b2b2b;
+}
+
+header {
+  padding: 18px;
+  text-align: center;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.container {
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #a78bfa;
+  color: white;
+  font-weight: 600;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  🌙 My Magic Shop
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <input id="taskInput" placeholder="What are you thinking about?">
+    <button onclick="addTask()">Add</button>
+  </div>
+
+  <div class="card">
+    <div id="list"></div>
+  </div>
+
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+
+function save() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function render() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  tasks.forEach((t, i) => {
+    let div = document.createElement("div");
+    div.className = "task";
+
+    div.innerHTML = `
+      <span class="${t.done ? 'done' : ''}" onclick="toggle(${i})">
+        ${t.text}
+      </span>
+      <span onclick="removeTask(${i})">✕</span>
+    `;
+
+    list.appendChild(div);
+  });
+}
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  if (!input.value) return;
+
+  tasks.unshift({ text: input.value, done: false });
+  input.value = "";
+  save();
+  render();
+}
+
+function toggle(i) {
+  tasks[i].done = !tasks[i].done;
+  save();
+  render();
+}
+
+function removeTask(i) {
+  tasks.splice(i,1);
+  save();
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
